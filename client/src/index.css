@@ -1,0 +1,213 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.input {
+  @apply w-full p-2 border mt-2;
+}
+.btn {
+  @apply bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700;
+}
+/* In your global CSS or Tailwind config */
+.footer-bg {
+  background-image: url('/images/footer.jpg'); /* correct path */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  z-index: 0;
+}
+
+.footer-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* dark overlay */
+  z-index: -1;
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-30px); }
+}
+@keyframes floatMid {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+.animate-float-slow { animation: floatSlow 10s ease-in-out infinite; }
+.animate-float-fast { animation: floatFast 6s ease-in-out infinite; }
+.animate-float-mid { animation: floatMid 8s ease-in-out infinite; }
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: linear-gradient(to bottom, #1f2937, #374151);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #0ea5e9, #ec4899);
+  border-radius: 10px;
+  border: 2px solid #1f2937;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0284c7, #db2777);
+}
+
+/* Glowing Subscribe Button */
+.glow-button {
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.5), 0 0 24px rgba(236, 72, 153, 0.4);
+}
+
+/* Ensure minimum height for full page layout */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* App layout to push footer to bottom */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1 0 auto;
+}
+
+.footer-container {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* Line clamp utility for text truncation */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+
+/* Toast content */
+/* [data-sonner-toast] [data-content] {
+  flex: 1 !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+} */
+
+/* Toast description */
+/* [data-sonner-toast] [data-description] {
+  font-size: 13px !important;
+  opacity: 0.8 !important;
+  margin-top: 4px !important;
+  line-height: 1.3 !important;
+} */
+
+/* Close button */
+/* [data-sonner-toast] [data-close-button] {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  border: none !important;
+  background: rgba(0, 0, 0, 0.1) !important;
+  color: currentColor !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  transition: background-color 0.2s ease !important;
+} */
+
+/* [data-sonner-toast] [data-close-button]:hover {
+  background: rgba(0, 0, 0, 0.2) !important;
+} */
+
+/* Action button */
+/* [data-sonner-toast] [data-button] {
+  background: rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  margin-top: 8px !important;
+} */
+
+/* [data-sonner-toast] [data-button]:hover {
+  background: rgba(0, 0, 0, 0.2) !important;
+  transform: translateY(-1px) !important;
+} */
+
+/* Animation keyframes */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Dark mode support */
+/* @media (prefers-color-scheme: dark) {
+  [data-sonner-toast][data-styled] {
+    background: rgba(31, 41, 55, 0.95) !important;
+    color: #f9fafb !important;
+    border-color: rgba(75, 85, 99, 0.3) !important;
+  }
+
+  [data-sonner-toast][data-type="success"] {
+    background: rgba(34, 197, 94, 0.15) !important;
+    color: #86efac !important;
+  }
+
+  [data-sonner-toast][data-type="error"] {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #fca5a5 !important;
+  }
+
+  [data-sonner-toast][data-type="warning"] {
+    background: rgba(245, 158, 11, 0.15) !important;
+    color: #fbbf24 !important;
+  }
+
+  [data-sonner-toast][data-type="info"] {
+    background: rgba(59, 130, 246, 0.15) !important;
+    color: #93c5fd !important;
+  }
+} */
