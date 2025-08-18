@@ -10,7 +10,7 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:3000', "https://chalo-car.vercel.app", "https://chalocar.onrender.com"], 
+  origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:3000', "https://car-rental-system-phi-nine.vercel.app", "https://chalocar.onrender.com"], 
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-App-Version'],
